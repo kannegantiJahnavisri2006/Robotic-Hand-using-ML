@@ -1,0 +1,21 @@
+#include <Servo.h>
+
+Servo myServo;
+const int servoPin = 10;
+
+void setup() {
+    myServo.attach(servoPin);
+    myServo.write(0);  // Start with the servo closed
+    Serial.begin(9600); // Start serial communication
+}
+
+void loop() {
+    if (Serial.available()) {
+        char command = Serial.read();  // Read the command from Python
+        if (command == '1') {
+            myServo.write(90);  // Open hand (rotate to 90 degrees)
+        } else if (command == '0') {
+            myServo.write(0);   // Close hand (rotate back to 0 degrees)
+        }
+    }
+}
